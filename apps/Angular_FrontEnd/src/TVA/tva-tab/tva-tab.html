@@ -1,0 +1,104 @@
+<!-- 🌐 Conteneur principal de la page TVA -->
+<div class="tva-container">
+
+  <!-- 💬 Modal de création ou d'édition de TVA (affichée quand showForm = true) -->
+  <div
+    class="modal-overlay"
+    *ngIf="showForm"
+    (click)="onCancelForm()"
+    tabindex="0"
+    (keydown.enter)="onCancelForm()"
+    (keydown.space)="onCancelForm()"
+  >
+    <!-- 🧱 Contenu de la modale (clics bloqués à l'intérieur) -->
+    <div
+      class="modal-content"
+      (click)="$event.stopPropagation()"
+      tabindex="0"
+      (keydown.enter)="$event.stopPropagation()"
+      (keydown.space)="$event.stopPropagation()"
+    >
+      <!-- 🧩 Composant enfant Angular pour créer ou modifier une TVA -->
+      <app-creat-tva 
+        [tvaToEdit]="selectedTva"
+        (tvaSaved)="onTvaSaved()"
+        (cancelForm)="onCancelForm()"
+      ></app-creat-tva>
+    </div>
+  </div>
+
+  <!-- 🧾 En-tête de la page -->
+  <div class="tva-header">
+    <h1>Taxe sur la Valeur Ajoutée</h1>
+    <div class="header-actions">
+      <!-- 🔧 Bouton pour initialiser les TVA par défaut -->
+      <button class="init-tva-btn" (click)="onInitDefaultTva()" *ngIf="tvaList.length === 0">
+        <i class="fas fa-magic"></i>
+        Initialiser TVA par défaut
+      </button>
+      <!-- ➕ Bouton pour ouvrir le formulaire de nouvelle TVA -->
+      <button class="add-tva-btn" (click)="onAddTva()">
+        <i class="fas fa-plus"></i>
+        Nouvelle TVA
+      </button>
+    </div>
+  </div>
+
+  <!-- 🔍 Barre de recherche -->
+  <!-- search bar supprimée -->
+
+  <!-- ⚠️ Affiche un message si une erreur est survenue -->
+  <div class="error-message" *ngIf="errorMessage">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- 📦 Zone principale du contenu -->
+  <div class="tva-content">
+
+    <!-- ⏳ Affiche un indicateur de chargement -->
+    <div class="loading-container" *ngIf="loading">
+      <div class="loading-spinner"></div>
+      <p>Chargement des TVA...</p>
+    </div>
+
+    <!-- 📄 Tableau affichant la liste des TVA -->
+    <table class="tva-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>Taux TVA (%)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 🔁 Boucle sur chaque TVA dans le tableau -->
+        <tr *ngFor="let tva of tvaList">
+          <td>{{ tva.taux }}%</td>
+          <td>
+            <!-- 🛠️ Boutons d'actions pour chaque ligne -->
+            <div class="tva-actions">
+              <button class="action-btn view-btn" title="Voir les détails">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="action-btn edit-btn" (click)="onEditTva(tva)" title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="action-btn delete-btn" (click)="onDeleteTva(tva)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 🚫 Affichage si aucune TVA n'existe -->
+    <div class="no-tva" *ngIf="!loading && tvaList.length === 0">
+      <i class="fas fa-percentage"></i>
+      <p>Aucune TVA trouvée</p>
+      <button class="btn btn-primary" (click)="onAddTva()">
+        Ajouter la première TVA
+      </button>
+    </div>
+  </div>
+</div> 

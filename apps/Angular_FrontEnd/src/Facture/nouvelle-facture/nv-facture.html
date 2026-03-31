@@ -1,0 +1,315 @@
+<!-- Loading Overlay -->
+<div class="loading-overlay" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Chargement des données...</p>
+</div>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1>📄 Nouvelle Facture</h1>
+    <button 
+      class="btn-retour" 
+      (click)="retour()" 
+      type="button" 
+      [disabled]="isSaving"
+      [attr.aria-label]="'Retour à la page principale des factures'">
+      <i class="fas fa-arrow-left"></i>
+      Retour
+    </button>
+  </div>
+
+  <!-- Formulaire principal -->
+  <form [formGroup]="factureForm" class="facture-form" (ngSubmit)="enregistrerEnAttente()">
+    
+    <!-- Section Informations Générales -->
+    <div class="form-section">
+      <h2>📋 Informations Générales</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dateFacture">Date de facture</label>
+          <input 
+            type="date" 
+            id="dateFacture" 
+            formControlName="dateFacture"
+            class="form-control"
+            required>
+        </div>
+        
+        <div class="form-group">
+          <label for="numeroFacture">Numéro de facture</label>
+          <input 
+            type="text" 
+            id="numeroFacture" 
+            formControlName="numeroFacture"
+            placeholder="Ex: FAC-2024-001"
+            class="form-control"
+            required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type de destinataire</label>
+          <div class="toggle-container">
+            <button 
+              type="button" 
+              class="toggle-btn active" 
+              [class.active]="true"
+              (click)="factureForm.patchValue({typeDestinataire: 'client'})"
+              [attr.aria-pressed]="true">
+              👤 Client
+            </button>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="destinataire">Destinataire</label>
+          <select 
+            id="destinataire" 
+            formControlName="destinataire"
+            (change)="onDestinataireChange()"
+            class="form-control"
+            required>
+            <option value="">Sélectionner un destinataire</option>
+            <option *ngFor="let client of clients" [value]="client.id || client._id">
+              {{ client.nom || 'Sans nom' }} {{ client.prenom || 'Sans prénom' }}
+            </option>
+          </select>
+          <small *ngIf="clients.length === 0" class="text-muted">
+            Aucun client disponible
+          </small>
+          <small *ngIf="clients.length > 0" class="text-muted">
+            {{ clients.length }} client(s) disponible(s)
+          </small>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="adresse">Adresse</label>
+          <input 
+            type="text" 
+            id="adresse" 
+            formControlName="adresse"
+            placeholder="Adresse complète"
+            class="form-control">
+        </div>
+        
+        <div class="form-group">
+          <label for="matriculeFiscal">Matricule fiscal</label>
+          <input 
+            type="text" 
+            id="matriculeFiscal" 
+            formControlName="matriculeFiscal"
+            placeholder="Matricule fiscal"
+            class="form-control">
+        </div>
+        
+        <div class="form-group">
+          <label for="registreCommerce">Registre de commerce</label>
+          <input 
+            type="text" 
+            id="registreCommerce" 
+            formControlName="registreCommerce"
+            placeholder="Registre de commerce"
+            class="form-control">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Articles -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2>🛍️ Articles</h2>
+        <button type="button" class="btn-add-ligne" (click)="addLigneFacture()">
+          <i class="fas fa-plus"></i>
+          + Ajouter une ligne
+        </button>
+      </div>
+
+      <div class="lignes-container" formArrayName="lignesFacture">
+        <div *ngFor="let ligne of lignesFacture.controls; let i = index" 
+             [formGroupName]="i" 
+             class="ligne-facture">
+          
+          <div class="ligne-header">
+            <h3>Ligne {{ i + 1 }}</h3>
+            <button type="button" class="btn-remove" (click)="removeLigneFacture(i)" 
+                    [attr.aria-label]="'Supprimer la ligne ' + (i + 1)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="ligne-content">
+            <div class="form-row">
+              <div class="form-group">
+                <label [for]="'articleId-' + i">Article *</label>
+                <select [id]="'articleId-' + i" formControlName="articleId" 
+                        (change)="onArticleChange(i)" class="form-control" required>
+                  <option value="">Sélectionner un article</option>
+                  <option *ngFor="let article of articles" [value]="article.id || article._id">
+                    {{ article.designation || article.nom }} - {{ article.prix }} DT
+                  </option>
+                </select>
+                <small class="text-muted">Les champs se remplissent automatiquement</small>
+              </div>
+              
+              <div class="form-group">
+                <label [for]="'designation-' + i">Désignation *</label>
+                <input type="text" [id]="'designation-' + i" formControlName="designation" 
+                       class="form-control" required readonly>
+                <small class="text-muted">Rempli automatiquement</small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label [for]="'quantite-' + i">Quantité *</label>
+                <input 
+                  type="number" 
+                  [id]="'quantite-' + i"
+                  formControlName="quantite" 
+                  min="1"
+                  (input)="calculerPrixLigne(i)"
+                  class="form-control"
+                  required>
+                <small class="text-muted">À modifier selon vos besoins</small>
+              </div>
+              
+              <div class="form-group">
+                <label [for]="'prixUnitaire-' + i">Prix unitaire *</label>
+                <input 
+                  type="number" 
+                  [id]="'prixUnitaire-' + i"
+                  formControlName="prixUnitaire" 
+                  min="0"
+                  step="0.01"
+                  (input)="calculerPrixLigne(i)"
+                  class="form-control"
+                  required
+                  readonly>
+                <small class="text-muted">Rempli automatiquement</small>
+              </div>
+              
+              <div class="form-group">
+                <label [for]="'remise-' + i">Remise (%)</label>
+                <input 
+                  type="number" 
+                  [id]="'remise-' + i"
+                  formControlName="remise" 
+                  min="0"
+                  max="100"
+                  (input)="calculerPrixLigne(i)"
+                  class="form-control">
+                <small class="text-muted">À modifier selon vos besoins</small>
+              </div>
+              
+              <div class="form-group">
+                <label [for]="'tvaId-' + i">TVA *</label>
+                <select [id]="'tvaId-' + i" formControlName="tvaId" 
+                        (change)="calculerPrixLigne(i)" class="form-control" required>
+                  <option value="">Sélectionner une TVA</option>
+                  <option *ngFor="let tva of tvas" [value]="tva.id || tva._id">
+                    {{ tva.taux }}% - {{ tva.designation }}
+                  </option>
+                </select>
+                <small class="text-muted">Rempli automatiquement selon l'article sélectionné</small>
+              </div>
+              
+              <div class="form-group">
+                <label [for]="'prixTotal-' + i">Prix total</label>
+                <input type="number" [id]="'prixTotal-' + i" formControlName="prixTotal" 
+                       readonly class="form-control total">
+                <small class="text-muted">Calculé automatiquement</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Totaux -->
+    <div class="form-section">
+      <h2>💰 Totaux</h2>
+      
+      <div class="totaux-grid">
+        <div class="total-item">
+          <span class="total-label">Sous-total HT:</span>
+          <span class="total-value">{{ sousTotalHT.toFixed(2) }} DT</span>
+        </div>
+        
+        <div class="total-item">
+          <span class="total-label">Remise:</span>
+          <span class="total-value remise">-{{ totalRemise.toFixed(2) }} €</span>
+        </div>
+        
+        <div class="total-item">
+          <span class="total-label">Total HT:</span>
+          <span class="total-value">{{ totalHT.toFixed(2) }} DT</span>
+        </div>
+        
+        <div class="total-item">
+          <span class="total-label">TVA:</span>
+          <span class="total-value tva">+{{ totalTVA.toFixed(2) }} DT</span>
+        </div>
+        
+        <div class="total-item">
+          <span class="total-label">Timbre fiscal:</span>
+          <span class="total-value timbre">+{{ timbreFiscal.toFixed(2) }} DT</span>
+        </div>
+        
+        <div class="total-item final">
+          <span class="total-label">Total TTC:</span>
+          <span class="total-value final">{{ totalTTC.toFixed(2) }} DT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Observations -->
+    <div class="form-section">
+      <h2>📝 Observations</h2>
+      <div class="form-group">
+        <label for="observations">Observations</label>
+        <textarea 
+          id="observations"
+          formControlName="observations"
+          placeholder="Observations, notes ou commentaires..."
+          rows="4"
+          class="form-control textarea">
+        </textarea>
+      </div>
+    </div>
+
+    <!-- Section Actions -->
+    <div class="form-section actions-section">
+      <div class="info-note">
+        <i class="fas fa-info-circle"></i>
+        <span>Choisissez une action pour finaliser la facture</span>
+      </div>
+      
+      <div class="action-buttons">
+        <button 
+          type="button" 
+          class="btn btn-secondary" 
+          (click)="enregistrerEnAttente()"
+          [disabled]="isSaving || factureForm.invalid"
+          [attr.aria-label]="isSaving ? 'Enregistrement en cours...' : 'Enregistrer en liste d\'attente'">
+          <i class="fas fa-save"></i>
+          {{ isSaving ? 'Enregistrement...' : 'Enregistrer en liste d\'attente' }}
+        </button>
+        
+        <button 
+          type="button" 
+          class="btn btn-primary" 
+          (click)="imprimerEtEnregistrer()"
+          [disabled]="isSaving || factureForm.invalid"
+          [attr.aria-label]="isSaving ? 'Traitement en cours...' : 'Imprimer et enregistrer'">
+          <i class="fas fa-print"></i>
+          {{ isSaving ? 'Traitement...' : 'Imprimer et enregistrer' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

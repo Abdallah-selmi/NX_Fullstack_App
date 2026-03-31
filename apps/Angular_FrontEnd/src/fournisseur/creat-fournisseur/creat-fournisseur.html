@@ -1,0 +1,156 @@
+<div class="fournisseur-form-container">
+  <div class="form-header">
+    <h2>{{ isEditing ? 'Modifier le Fournisseur' : 'Nouveau Fournisseur' }}</h2>
+    <button class="close-btn" (click)="onCancel()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <form [formGroup]="fournisseurForm" (ngSubmit)="onSubmit()" class="fournisseur-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nom">Nom *</label>
+        <input 
+          type="text" 
+          id="nom" 
+          formControlName="nom" 
+          placeholder="Entrez le nom"
+          [class.error]="fournisseurForm.get('nom')?.invalid && fournisseurForm.get('nom')?.touched"
+        >
+        <span class="error-message" *ngIf="fournisseurForm.get('nom')?.invalid && fournisseurForm.get('nom')?.touched">
+          {{ getErrorMessage('nom') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="prenom">Prénom *</label>
+        <input 
+          type="text" 
+          id="prenom" 
+          formControlName="prenom" 
+          placeholder="Entrez le prénom"
+          [class.error]="fournisseurForm.get('prenom')?.invalid && fournisseurForm.get('prenom')?.touched"
+        >
+        <span class="error-message" *ngIf="fournisseurForm.get('prenom')?.invalid && fournisseurForm.get('prenom')?.touched">
+          {{ getErrorMessage('prenom') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email" 
+          placeholder="Entrez l'email"
+          [class.error]="fournisseurForm.get('email')?.invalid && fournisseurForm.get('email')?.touched"
+        >
+        <span class="error-message" *ngIf="fournisseurForm.get('email')?.invalid && fournisseurForm.get('email')?.touched">
+          {{ getErrorMessage('email') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="telephone">Téléphone *</label>
+        <input 
+          type="tel" 
+          id="telephone" 
+          formControlName="telephone" 
+          placeholder="Entrez le téléphone"
+          [class.error]="fournisseurForm.get('telephone')?.invalid && fournisseurForm.get('telephone')?.touched"
+        >
+        <span class="error-message" *ngIf="fournisseurForm.get('telephone')?.invalid && fournisseurForm.get('telephone')?.touched">
+          {{ getErrorMessage('telephone') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="adresse">Adresse</label>
+      <input 
+        type="text" 
+        id="adresse" 
+        formControlName="adresse" 
+        placeholder="Entrez l'adresse"
+      >
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="ville">Ville</label>
+        <input 
+          type="text" 
+          id="ville" 
+          formControlName="ville" 
+          placeholder="Entrez la ville"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="codePostal">Code Postal</label>
+        <input 
+          type="text" 
+          id="codePostal" 
+          formControlName="codePostal" 
+          placeholder="Entrez le code postal"
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="pays">Pays</label>
+      <input 
+        type="text" 
+        id="pays" 
+        formControlName="pays" 
+        placeholder="Entrez le pays"
+      >
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="statut">Statut</label>
+        <select id="statut" formControlName="statut">
+          <option value="Actif">Actif</option>
+          <option value="Inactif">Inactif</option>
+          <option value="Bloqué">Bloqué</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Notes</label>
+      <textarea 
+        id="notes" 
+        formControlName="notes" 
+        placeholder="Entrez des notes (optionnel)"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="button" 
+        class="btn btn-secondary" 
+        (click)="onCancel()"
+        [disabled]="loading"
+      >
+        Annuler
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary" 
+        [disabled]="fournisseurForm.invalid || loading"
+      >
+        <span *ngIf="loading">Chargement...</span>
+        <span *ngIf="!loading">{{ isEditing ? 'Modifier' : 'Créer' }}</span>
+      </button>
+    </div>
+  </form>
+</div>

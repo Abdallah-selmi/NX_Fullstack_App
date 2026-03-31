@@ -1,0 +1,56 @@
+<!-- Header component: Contains the main navigation, logo, date, and user info -->
+<header class="header">
+  <div class="header-container">
+    <!-- Logo section: Contains sidebar toggle, logo, and date -->
+    <div class="logo-section">
+      <!-- Sidebar toggle button: Emits event to open/close sidebar on small screens -->
+      <button class="sidebar-toggle-btn" (click)="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+<!-- app logo and name -->
+      <div class="logo">
+        <i class="fas fa-university"></i>
+        <span class="bank-name">{{ appName }}</span>
+      </div>
+<!-- Current date display -->
+      <div class="date-info">
+        <i class="fas fa-calendar-alt"></i>
+        <span>{{ currentDate }}</span>
+      </div>
+    </div>
+
+    <!-- Navigation menu -->
+    <nav class="navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a [routerLink]="'/accueil'" class="nav-link" routerLinkActive="active">
+            <i class="fas fa-home"></i>
+            Accueil
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+
+    <!-- User section: Notifications and user profile -->
+    <div class="user-section">
+      <!-- Notifications icon with badge -->
+      <div class="notifications">
+        <i class="fas fa-bell"></i>
+        <span class="notification-badge">3</span>
+      </div>
+      <!-- User profile: Avatar, name, and dropdown icon -->
+      <div class="user-profile">
+        <img src="/assets/default-avatar-icon-of-social-media-user-vector.jpg" 
+             alt="User" 
+             class="user-avatar"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="user-avatar-fallback" style="display: none;">
+          <i class="fas fa-user"></i>
+        </div>
+        <span class="user-name">Selmi Abdallah</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </div>
+  </div>
+</header> 

@@ -1,0 +1,86 @@
+<aside class="sidebar">
+  <!-- Conteneur principal de la barre latérale -->
+
+  <div class="sidebar-header">
+    <!-- En-tête de la sidebar, contenant le titre et le bouton de repli -->
+    <h3>Navigation</h3>
+    <button class="sidebar-toggle" (click)="toggleSidebar()">
+      <!-- Bouton pour replier / déplier la sidebar -->
+      <i class="fas fa-bars"></i> <!-- Icône du menu burger -->
+    </button>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <!-- Section de navigation principale de la sidebar -->
+
+    <ul class="nav-menu">
+      <!-- Liste des liens de navigation -->
+
+      <li class="nav-item" *ngFor="let link of sidebarLinks">
+        <!-- Boucle Angular sur tous les liens définis dans le composant -->
+
+
+         <!-- Définition de la route Angular -->
+         <!-- Classe CSS pour le style du lien -->
+         <!-- Ajoute la classe 'active' si le lien correspond à la route actuelle -->
+        <a 
+          [routerLink]="link.url"          
+          class="nav-link"                 
+          routerLinkActive="active"
+               
+          
+        >
+          <div class="link-content">
+            <!-- Contenu du lien : icône + titre -->
+            <i [class]="link.icon"></i>       <!-- Icône dynamique selon chaque lien -->
+            <span class="link-title">{{ link.title }}</span> <!-- Titre du lien -->
+          </div>
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+  
+  <div class="sidebar-footer">
+    <!-- Pied de la sidebar avec des actions rapides -->
+
+    <div class="quick-actions">
+      <h4>Actions Rapides</h4>
+
+      <div class="action-buttons">
+        <!-- Groupe de boutons pour les actions rapides -->
+
+        <button class="action-btn" (click)="openCreateClient()">
+          <i class="fas fa-user-plus"></i>
+          <span>Nouveau Client</span>
+        </button>
+
+        <button class="action-btn" (click)="openCreateFournisseur()">
+          <i class="fas fa-truck-loading"></i>
+          <span>Nouveau Fournisseur</span>
+        </button>
+
+        <button class="action-btn" (click)="openCreateArticle()">
+          <i class="fas fa-box-open"></i>
+          <span>Nouvel Article</span>
+        </button>
+
+        <button class="action-btn" (click)="openCreateFamille()">
+          <i class="fas fa-folder-plus"></i>
+          <span>Nouvelle Famille</span>
+        </button>
+
+        <button class="action-btn" (click)="openCreateTva()">
+          <i class="fas fa-plus-circle"></i>
+          <span>Nouveau Taux TVA</span>
+        </button>
+
+        <button class="action-btn" (click)="openCreateFacture()">
+          <i class="fas fa-file-invoice"></i>
+          <span>Nouvelle Facture</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+</aside>

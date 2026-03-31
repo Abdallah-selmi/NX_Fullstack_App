@@ -1,0 +1,142 @@
+<!-- 🌐 Conteneur principal de la page clients -->
+<div class="client-container">
+
+  <!-- 💬 Modal de création ou d'édition de client (affichée quand showForm = true) -->
+  <!-- Affiche la modale si showForm est true -->
+  <!-- Ferme la modale si on clique à l'extérieur -->
+  <!-- Ferme si l'utilisateur appuie sur Entrée -->
+  <!-- Ferme si l'utilisateur appuie sur Espace -->
+  <div
+    class="modal-overlay"
+    *ngIf="showForm"
+    (click)="onCancelForm()"
+    tabindex="0"
+    (keydown.enter)="onCancelForm()"
+    (keydown.space)="onCancelForm()"
+  >
+    <!-- 🧱 Contenu de la modale (clics bloqués à l'intérieur) -->
+    <!-- Empêche la fermeture si clic dans la modale -->
+    <div
+      class="modal-content"
+      (click)="$event.stopPropagation()"
+      tabindex="0"
+      (keydown.enter)="$event.stopPropagation()"
+      (keydown.space)="$event.stopPropagation()"
+    >
+      <!-- 🧩 Composant enfant Angular pour créer ou modifier un client -->
+      <!-- Le client à modifier (null pour création) -->
+      <!-- Événement déclenché à l'enregistrement -->
+      <!-- Événement déclenché à l'annulation -->
+      <app-creat-client 
+        [clientToEdit]="selectedClient"
+        (clientSaved)="onClientSaved()"
+        (cancelForm)="onCancelForm()"
+      ></app-creat-client>
+    </div>
+  </div>
+
+  <!-- 🧾 En-tête de la page -->
+  <div class="client-header">
+    <h1>Gestion des Clients</h1>
+    <!-- ➕ Bouton pour ouvrir le formulaire de nouveau client -->
+    <button class="add-client-btn" (click)="onAddClient()">
+      <i class="fas fa-plus"></i>
+      Nouveau Client
+    </button>
+  </div>
+
+  <!-- 🔍 Barre de recherche -->
+  <div class="search-bar">
+    <div class="search-input-group">
+      <!-- Liaison bidirectionnelle avec le champ -->
+      <!-- Lance la recherche avec la touche Entrée -->
+      <input 
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Rechercher un client..."
+        (keyup.enter)="onSearch()"
+        class="search-input"
+      />
+      <!-- 🔍 Bouton pour chercher -->
+      <button class="search-btn" (click)="onSearch()">
+        <i class="fas fa-search"></i>
+      </button>
+      <!-- ❌ Bouton pour effacer le champ de recherche -->
+      <button class="clear-btn" (click)="onClearSearch()" *ngIf="searchQuery">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ⚠️ Affiche un message si une erreur est survenue -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- 📦 Zone principale du contenu -->
+  <div class="client-content">
+
+    <!-- ⏳ Affiche un indicateur de chargement -->
+    <div class="loading-container" *ngIf="loading">
+      <div class="loading-spinner"></div>
+      <p>Chargement des clients...</p>
+    </div>
+
+    <!-- 📄 Tableau affichant la liste des clients -->
+    <table class="client-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Adresse</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 🔁 Boucle sur chaque client dans le tableau -->
+        <tr *ngFor="let client of clients">
+          <td>{{ client.nom }} {{ client.prenom }}</td>
+          <td>{{ client.email }}</td>
+          <td>{{ client.telephone }}</td>
+          <td>
+            <!-- 📍 Adresse affichée si disponible -->
+            <span *ngIf="client.adresse">{{ client.adresse }}</span>
+            <span *ngIf="client.ville">, {{ client.ville }}</span>
+            <span *ngIf="client.codePostal"> {{ client.codePostal }}</span>
+          </td>
+          <td>
+            <!-- 🟢 Badge de statut (vert si actif) -->
+            <span class="status-badge" [class.active]="client.statut === 'Actif'">
+              {{ client.statut }}
+            </span>
+          </td>
+          <td>
+            <!-- 🛠️ Boutons d'actions pour chaque ligne -->
+            <div class="client-actions">
+              <button class="action-btn view-btn" title="Voir les détails">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="action-btn edit-btn" (click)="onEditClient(client)" title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="action-btn delete-btn" (click)="onDeleteClient(client)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 🚫 Affichage si aucun client n'existe -->
+    <div class="no-clients" *ngIf="!loading && clients.length === 0">
+      <i class="fas fa-users"></i>
+      <p>Aucun client trouvé</p>
+      <button class="btn btn-primary" (click)="onAddClient()">
+        Ajouter le premier client
+      </button>
+    </div>
+  </div>
+</div>

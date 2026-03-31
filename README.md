@@ -1,82 +1,153 @@
-# MagAdminFullstackApp
+# MagAdmin Fullstack Application
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+Une application fullstack moderne construite avec Nx, Angular et NestJS pour la gestion administrative.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is almost ready ✨.
+## 🏗️ Architecture
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+Ce projet utilise une architecture monorepo avec Nx pour gérer efficacement :
 
-## Finish your CI setup
+- **Frontend** : Angular 20+ avec TypeScript
+- **Backend** : NestJS avec TypeScript
+- **Shared Models** : Librairie partagée pour les DTOs, Models et ApiResponse
 
-[Click here to finish setting up your workspace!](https://cloud.nx.app/connect/Z7uRH8P63I)
+## 📁 Structure du Projet
 
-
-## Run tasks
-
-To run the dev server for your app, use:
-
-```sh
-npx nx serve MagAdmin_fullstack_app
+```
+├── apps/
+│   ├── Angular_FrontEnd/     # Application Angular (Frontend)
+│   └── api/                  # Application NestJS (Backend)
+├── shared-models/            # Librairie partagée
+├── dist/                     # Builds de production
+└── .github/workflows/        # CI/CD avec GitHub Actions
 ```
 
-To create a production bundle:
+## 🚀 Démarrage Rapide
 
-```sh
-npx nx build MagAdmin_fullstack_app
+### Prérequis
+
+- Node.js 20+ (voir `.nvmrc`)
+- npm 9+
+
+### Installation
+
+```bash
+# Cloner le repository
+git clone <repository-url>
+cd MagAdmin_fullstack_app
+
+# Installer les dépendances
+npm install
+
+# Construire la librairie partagée
+nx build shared-models
+
+# Démarrer le backend
+npm run serve:backend
+
+# Démarrer le frontend (dans un autre terminal)
+npm run serve:frontend
 ```
 
-To see all available targets to run for a project, run:
+## 📜 Scripts Disponibles
 
-```sh
-npx nx show project MagAdmin_fullstack_app
+### Développement
+```bash
+npm run serve:frontend    # Démarrer le frontend Angular
+npm run serve:backend     # Démarrer le backend NestJS
+npm run serve:all         # Démarrer les deux applications
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/angular:app demo
+### Build
+```bash
+npm run build             # Construire tous les projets
+npm run build:affected    # Construire seulement les projets affectés
 ```
 
-To generate a new library, use:
-
-```sh
-npx nx g @nx/angular:lib mylib
+### Tests
+```bash
+npm run test              # Lancer tous les tests
+npm run test:affected     # Lancer les tests des projets affectés
 ```
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+### Linting
+```bash
+npm run lint              # Vérifier le code avec ESLint
+npm run lint:affected     # Linter seulement les projets affectés
+npm run lint:fix          # Corriger automatiquement les erreurs ESLint
+```
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### Analyse
+```bash
+npm run graph             # Ouvrir le graphe de dépendances
+npm run dep-graph         # Générer le graphe de dépendances
+npm run affected:graph    # Voir l'impact des changements
+```
 
+### Maintenance
+```bash
+npm run clean             # Nettoyer les caches et builds
+npm run format            # Formater le code avec Prettier
+```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## 🏷️ Tags des Projets
 
-## Install Nx Console
+Les projets sont organisés avec des tags pour une meilleure gestion :
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+- **Frontend** : `type:app`, `scope:frontend`, `framework:angular`
+- **Backend** : `type:app`, `scope:backend`, `framework:nestjs`
+- **Shared Models** : `type:lib`, `scope:shared`, `npm:private`
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## 🔧 Configuration
 
-## Useful links
+### ESLint
+Configuration centralisée avec règles Nx pour :
+- Enforcing module boundaries
+- Validation des dépendances entre projets
+- Standards de code TypeScript/Angular
 
-Learn more:
+### Jest
+Configuration optimisée avec :
+- Couverture de code (70% minimum)
+- Rapports JUnit pour CI/CD
+- Support Angular avec jest-preset-angular
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### CI/CD
+Pipeline GitHub Actions avec :
+- Tests et linting parallèles
+- Build des applications
+- Audit de sécurité
+- Validation de la structure Nx
+- Déploiement automatique
 
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## 📊 Métriques et Qualité
+
+- **Couverture de code** : 70% minimum
+- **Linting** : ESLint avec règles strictes
+- **Tests** : Jest avec rapports détaillés
+- **Sécurité** : Audit automatique des dépendances
+
+## 🔄 Workflow de Développement
+
+1. **Feature Branch** : Créer une branche depuis `develop`
+2. **Développement** : Utiliser `nx affected` pour optimiser les builds
+3. **Tests** : Les tests s'exécutent automatiquement sur les changements
+4. **Review** : Pull Request avec validation CI/CD
+5. **Merge** : Intégration dans `develop` puis `master`
+
+## 📚 Documentation
+
+- [Documentation Nx](https://nx.dev)
+- [Guide Angular](https://angular.io/docs)
+- [Guide NestJS](https://docs.nestjs.com)
+
+## 🤝 Contribution
+
+1. Fork le projet
+2. Créer une branche feature (`git checkout -b feature/AmazingFeature`)
+3. Commit les changements (`git commit -m 'Add some AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrir une Pull Request
+
+## 📄 Licence
+
+Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.

@@ -1,0 +1,30 @@
+<div class="facture-main-container">
+  <div class="header">
+    <h1>Gestion des Factures</h1>
+    <p>Sélectionnez l'action que vous souhaitez effectuer</p>
+  </div>
+
+  <div class="buttons-container">
+    <div class="button-card" (click)="navigateToNouvelleFacture()">
+      <div class="icon">
+        <i class="fas fa-plus-circle"></i>
+      </div>
+      <h3>Nouvelle Facture</h3>
+      <p>Créer une nouvelle facture pour un client ou fournisseur</p>
+      <div class="button-overlay">
+        <span>Commencer</span>
+      </div>
+    </div>
+
+    <div class="button-card" (click)="navigateToFacturesEnregistrees()">
+      <div class="icon">
+        <i class="fas fa-list-alt"></i>
+      </div>
+      <h3>Factures Enregistrées</h3>
+      <p>Consulter et gérer les factures existantes</p>
+      <div class="button-overlay">
+        <span>Voir</span>
+      </div>
+    </div>
+  </div>
+</div> 

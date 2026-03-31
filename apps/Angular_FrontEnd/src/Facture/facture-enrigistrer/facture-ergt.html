@@ -1,0 +1,175 @@
+<div class="factures-container">
+  <!-- Header -->
+  <div class="header">
+    <button 
+      class="btn-retour" 
+      (click)="retour()" 
+      type="button"
+      [attr.aria-label]="'Retour à la page principale des factures'">
+      <i class="fas fa-arrow-left"></i> 
+      Retour
+    </button>
+    <h1>Factures Enregistrées</h1>
+    <button class="btn-nouvelle" (click)="nouvelleFacture()">
+      <i class="fas fa-plus"></i> Nouvelle Facture
+    </button>
+  </div>
+
+  <!-- Statistiques -->
+  <div class="stats-container">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-file-invoice"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ getNombreFactures() }}</h3>
+        <p>Total Factures</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-money-bill-wave"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ getTotalMontant().toFixed(3) }} TND</h3>
+        <p>Montant Total</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ getNombreFacturesEnAttente() }}</h3>
+        <p>En Attente</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtres et recherche -->
+  <div class="filters-container">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" 
+             [(ngModel)]="searchTerm" 
+             (input)="onSearch()"
+             placeholder="Rechercher par numéro ou client...">
+    </div>
+    
+    <div class="filters">
+      <select [(ngModel)]="selectedStatus" (change)="onStatusChange()" class="filter-select">
+        <option value="all">Tous les statuts</option>
+        <option value="payée">Payée</option>
+        <option value="en attente">En attente</option>
+        <option value="annulée">Annulée</option>
+      </select>
+      
+      <select [(ngModel)]="selectedPeriod" (change)="onPeriodChange()" class="filter-select">
+        <option value="all">Toutes les périodes</option>
+        <option value="today">Aujourd'hui</option>
+        <option value="week">Cette semaine</option>
+        <option value="month">Ce mois</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Chargement des factures...</p>
+  </div>
+
+  <!-- Liste des factures -->
+  <div class="factures-list" *ngIf="!isLoading">
+    <div class="table-container">
+      <table class="factures-table">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Date</th>
+            <th>Destinataire</th>
+            <th>Type</th>
+            <th>Montant</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let facture of paginatedFactures" class="facture-row">
+            <td class="numero">{{ facture.numero }}</td>
+            <td class="date">{{ facture.date | date:'dd/MM/yyyy' }}</td>
+            <td class="client">{{ facture.destinataireNom }}</td>
+            <td>
+              <span class="type-badge" [ngClass]="getTypeClass(facture.typeDestinataire)">
+                {{ facture.typeDestinataire === 'client' ? 'Client' : 'Fournisseur' }}
+              </span>
+            </td>
+            <td class="montant">{{ facture.totalTTC.toFixed(3) }} TND</td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(facture.status)">
+                {{ facture.status }}
+              </span>
+            </td>
+            <td class="actions">
+              <button class="btn-action btn-view" (click)="visualiserPDF(facture)" title="Visualiser PDF">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-action btn-print" (click)="imprimerFacture(facture)" title="Imprimer">
+                <i class="fas fa-print"></i>
+              </button>
+              <button class="btn-action btn-edit" (click)="editerFacture(facture)" title="Éditer">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-action btn-delete" (click)="supprimerFacture(facture)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Message si aucune facture -->
+    <div *ngIf="filteredFactures.length === 0" class="no-data">
+      <i class="fas fa-inbox"></i>
+      <h3>Aucune facture trouvée</h3>
+      <p>Aucune facture ne correspond à vos critères de recherche.</p>
+      <button class="btn-nouvelle" (click)="nouvelleFacture()">
+        <i class="fas fa-plus"></i> Créer une facture
+      </button>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="btn-page" 
+            [disabled]="currentPage === 1"
+            (click)="changePage(currentPage - 1)">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    
+    <div class="page-numbers">
+      <button class="btn-page" 
+              *ngFor="let page of [].constructor(totalPages); let i = index"
+              [class.active]="currentPage === i + 1"
+              (click)="changePage(i + 1)">
+        {{ i + 1 }}
+      </button>
+    </div>
+    
+    <button class="btn-page" 
+            [disabled]="currentPage === totalPages"
+            (click)="changePage(currentPage + 1)">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Résumé de la page -->
+  <div class="page-summary" *ngIf="filteredFactures.length > 0">
+    <p>
+      Affichage de {{ (currentPage - 1) * itemsPerPage + 1 }} à 
+      {{ Math.min(currentPage * itemsPerPage, filteredFactures.length) }} 
+      sur {{ filteredFactures.length }} factures
+    </p>
+  </div>
+</div>

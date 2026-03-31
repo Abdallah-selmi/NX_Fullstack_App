@@ -1,0 +1,143 @@
+<div class="accueil">
+  <!-- Header principal avec titre et sous-titre -->
+  <div class="accueil-header">
+    <div class="header-content">
+      <h1>Administration du Magasin</h1>
+      <p class="header-subtitle">Gérez vos clients, fournisseurs, articles et taxes en toute simplicité</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat-item">
+        <i class="fas fa-users"></i>
+        <span>Clients</span>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-truck"></i>
+        <span>Fournisseurs</span>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-boxes"></i>
+        <span>Familles</span>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-box"></i>
+        <span>Articles</span>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-percentage"></i>
+        <span>TVA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section principale avec les cartes de navigation -->
+  <div class="accueil-main">
+    <div class="section-title">
+      <h2>Gestion Commerciale</h2>
+      <p>Accédez rapidement aux différentes fonctionnalités de votre magasin</p>
+    </div>
+
+    <div class="nav-grid">
+      <!-- Clients -->
+      <div class="nav-card" routerLink="/client">
+        <div class="card-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="card-content">
+          <h3>Gestion des Clients</h3>
+          <p>Gérez votre base de données clients, ajoutez de nouveaux clients et suivez leurs informations</p>
+          <div class="card-actions">
+            <span class="action-text">Accéder</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fournisseurs -->
+      <div class="nav-card" routerLink="/fournisseur">
+        <div class="card-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="card-content">
+          <h3>Gestion des Fournisseurs</h3>
+          <p>Organisez vos fournisseurs, leurs coordonnées et informations de contact</p>
+          <div class="card-actions">
+            <span class="action-text">Accéder</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Articles -->
+      <div class="nav-card" routerLink="/article">
+        <div class="card-icon">
+          <i class="fas fa-box"></i>
+        </div>
+        <div class="card-content">
+          <h3>Gestion des Articles</h3>
+          <p>Gérez votre catalogue de produits, prix, stocks et informations détaillées</p>
+          <div class="card-actions">
+            <span class="action-text">Accéder</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Familles d'Articles -->
+      <div class="nav-card" routerLink="/famille-article">
+        <div class="card-icon">
+          <i class="fas fa-boxes"></i>
+        </div>
+        <div class="card-content">
+          <h3>Familles d'Articles</h3>
+          <p>Catégorisez vos produits par familles pour une meilleure organisation</p>
+          <div class="card-actions">
+            <span class="action-text">Accéder</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- TVA -->
+      <div class="nav-card" routerLink="/tva">
+        <div class="card-icon">
+          <i class="fas fa-percentage"></i>
+        </div>
+        <div class="card-content">
+          <h3>Gestion de la TVA</h3>
+          <p>Configurez et gérez les différents taux de TVA pour vos produits</p>
+          <div class="card-actions">
+            <span class="action-text">Accéder</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section des actions rapides -->
+    <div class="quick-actions">
+      <h3>Actions Rapides</h3>
+      <div class="quick-actions-grid">
+        <button class="quick-action-btn" (click)="openCreateClient()">
+          <i class="fas fa-user-plus"></i>
+          <span>Nouveau Client</span>
+        </button>
+        <button class="quick-action-btn" (click)="openCreateFournisseur()">
+          <i class="fas fa-truck-loading"></i>
+          <span>Nouveau Fournisseur</span>
+        </button>
+        <button class="quick-action-btn" (click)="openCreateArticle()">
+          <i class="fas fa-box-open"></i>
+          <span>Nouvel Article</span>
+        </button>
+        <button class="quick-action-btn" (click)="openCreateFamille()">
+          <i class="fas fa-folder-plus"></i>
+          <span>Nouvelle Famille</span>
+        </button>
+        <button class="quick-action-btn" (click)="openCreateTva()">
+          <i class="fas fa-plus-circle"></i>
+          <span>Nouveau Taux TVA</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

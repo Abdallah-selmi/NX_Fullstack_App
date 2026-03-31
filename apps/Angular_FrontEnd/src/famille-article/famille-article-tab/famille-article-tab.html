@@ -1,0 +1,124 @@
+<!-- 🌐 Conteneur principal de la page Famille d'article -->
+<div class="famille-article-container">
+
+  <!-- 💬 Modal de création ou d'édition de famille d'article (affichée quand showForm = true) -->
+  <div
+    class="modal-overlay"
+    *ngIf="showForm"
+    (click)="onCancelForm()"
+    tabindex="0"
+    (keydown.enter)="onCancelForm()"
+    (keydown.space)="onCancelForm()"
+  >
+    <!-- 🧱 Contenu de la modale (clics bloqués à l'intérieur) -->
+    <div
+      class="modal-content"
+      (click)="$event.stopPropagation()"
+      tabindex="0"
+      (keydown.enter)="$event.stopPropagation()"
+      (keydown.space)="$event.stopPropagation()"
+    >
+      <!-- 🧩 Composant enfant Angular pour créer ou modifier une famille d'article -->
+      <app-creat-famille-article 
+        [familleArticleToEdit]="selectedFamilleArticle"
+        (familleArticleSaved)="onFamilleArticleSaved()"
+        (cancelForm)="onCancelForm()"
+      ></app-creat-famille-article>
+    </div>
+  </div>
+
+  <!-- 🧾 En-tête de la page -->
+  <div class="famille-article-header">
+    <h1>Famille d'Articles</h1>
+    <div class="header-actions">
+      <!-- 🔧 Bouton pour initialiser les familles d'articles par défaut -->
+      <button class="init-famille-article-btn" (click)="onInitDefaultFamilleArticle()" *ngIf="familleArticleList.length === 0">
+        <i class="fas fa-magic"></i>
+        Initialiser familles par défaut
+      </button>
+      <!-- ➕ Bouton pour ouvrir le formulaire de nouvelle famille d'article -->
+      <button class="add-famille-article-btn" (click)="onAddFamilleArticle()">
+        <i class="fas fa-plus"></i>
+        Nouvelle Famille
+      </button>
+    </div>
+  </div>
+
+  <!-- 🔍 Barre de recherche -->
+  <div class="search-bar">
+    <div class="search-input-group">
+      <!-- Liaison bidirectionnelle avec le champ -->
+      <!-- Lance la recherche avec la touche Entrée -->
+      <input 
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Rechercher une famille d'article..."
+        (keyup.enter)="onSearch()"
+        class="search-input"
+      />
+      <!-- 🔍 Bouton pour chercher -->
+      <button class="search-btn" (click)="onSearch()">
+        <i class="fas fa-search"></i>
+      </button>
+      <!-- ❌ Bouton pour effacer le champ de recherche -->
+      <button class="clear-btn" (click)="onClearSearch()" *ngIf="searchQuery">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ⚠️ Affiche un message si une erreur est survenue -->
+  <div class="error-message" *ngIf="errorMessage">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- 📦 Zone principale du contenu -->
+  <div class="famille-article-content">
+
+    <!-- ⏳ Affiche un indicateur de chargement -->
+    <div class="loading-container" *ngIf="loading">
+      <div class="loading-spinner"></div>
+      <p>Chargement des familles d'articles...</p>
+    </div>
+
+    <!-- 📄 Tableau affichant la liste des familles d'articles -->
+    <table class="famille-article-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 🔁 Boucle sur chaque famille d'article dans le tableau -->
+        <tr *ngFor="let familleArticle of familleArticleList">
+          <td>{{ familleArticle.nom }}</td>
+          <td>
+            <!-- 🛠️ Boutons d'actions pour chaque ligne -->
+            <div class="famille-article-actions">
+              <button class="action-btn view-btn" title="Voir les détails">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="action-btn edit-btn" (click)="onEditFamilleArticle(familleArticle)" title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="action-btn delete-btn" (click)="onDeleteFamilleArticle(familleArticle)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 🚫 Affichage si aucune famille d'article n'existe -->
+    <div class="no-famille-article" *ngIf="!loading && familleArticleList.length === 0">
+      <i class="fas fa-boxes"></i>
+      <p>Aucune famille d'article trouvée</p>
+      <button class="btn btn-primary" (click)="onAddFamilleArticle()">
+        Ajouter la première famille
+      </button>
+    </div>
+  </div>
+</div> 

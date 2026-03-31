@@ -1,0 +1,139 @@
+<div class="print-dialog">
+  <!-- En-tête de la fenêtre -->
+  <div class="dialog-header">
+    <div class="dialog-title">
+      <i class="fas fa-print"></i>
+      <span>Imprimer la facture</span>
+    </div>
+    <button class="close-btn" (click)="cancelPrint()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="dialog-content">
+    <!-- Onglets -->
+    <div class="tabs">
+      <button class="tab-btn active">Général</button>
+      <button class="tab-btn">Mise en page</button>
+      <button class="tab-btn">Options</button>
+    </div>
+
+    <!-- Section Imprimante -->
+    <div class="section">
+      <h3>Imprimante</h3>
+      <div class="printer-selection">
+        <label for="printer-select">Nom :</label>
+        <select 
+          id="printer-select" 
+          [(ngModel)]="selectedPrinter" 
+          (change)="onPrinterChange()"
+          class="printer-dropdown">
+          <option *ngFor="let printer of availablePrinters" [value]="printer.name">
+            {{ printer.name }}
+            <span *ngIf="printer.isDefault"> (Par défaut)</span>
+          </option>
+        </select>
+        
+        <div class="printer-status">
+          <span class="status-indicator" [class]="getPrinterStatusClass(getSelectedPrinterStatus())"></span>
+          <span class="status-text">
+            {{ getSelectedPrinterStatusText() }}
+          </span>
+        </div>
+      </div>
+
+      <button class="detect-btn" (click)="detectPrinters()" [disabled]="isLoading">
+        <i class="fas fa-search"></i>
+        {{ isLoading ? 'Détection...' : 'Détecter les imprimantes' }}
+      </button>
+    </div>
+
+    <!-- Section Options d'impression -->
+    <div class="section">
+      <h3>Options d'impression</h3>
+      
+      <div class="option-group">
+        <label for="copies">Copies :</label>
+        <input 
+          type="number" 
+          id="copies" 
+          [(ngModel)]="printOptions.copies" 
+          min="1" 
+          max="99"
+          class="copies-input">
+      </div>
+
+      <div class="option-group">
+        <label for="orientation">Orientation :</label>
+        <select id="orientation" [(ngModel)]="printOptions.orientation" class="orientation-select">
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Paysage</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label for="paper-size">Taille du papier :</label>
+        <select id="paper-size" [(ngModel)]="printOptions.paperSize" class="paper-select">
+          <option value="A4">A4</option>
+          <option value="A3">A3</option>
+          <option value="Letter">Letter</option>
+          <option value="Legal">Legal</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label for="color-mode">Mode couleur :</label>
+        <select id="color-mode" [(ngModel)]="printOptions.colorMode" class="color-select">
+          <option value="monochrome">Niveau de gris</option>
+          <option value="color">Couleur</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Section Aperçu -->
+    <div class="section">
+      <h3>Aperçu</h3>
+      <div class="preview-container">
+        <div class="preview-page">
+          <div class="preview-header">
+            <h4>FACTURE</h4>
+            <p>Numéro: {{ factureData?.numero || 'N/A' }}</p>
+            <p>Date: {{ factureData?.date ? (factureData.date | date:'dd/MM/yyyy') : 'N/A' }}</p>
+          </div>
+          <div class="preview-content">
+            <p><strong>Destinataire:</strong> {{ factureData?.destinataireNom || 'N/A' }}</p>
+            <p><strong>Total TTC:</strong> {{ factureData?.totalTTC || 0 | currency:'EUR' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages d'état -->
+    <div class="status-messages">
+      <div *ngIf="errorMessage" class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="success-message">
+        <i class="fas fa-check-circle"></i>
+        {{ successMessage }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutons d'action -->
+  <div class="dialog-footer">
+    <button class="btn btn-secondary" (click)="cancelPrint()">
+      <i class="fas fa-times"></i>
+      Annuler
+    </button>
+    <button 
+      class="btn btn-primary" 
+      (click)="printFacture()" 
+      [disabled]="isLoading || !checkPrinterConnection()">
+      <i class="fas fa-print"></i>
+      {{ isLoading ? 'Impression...' : 'Imprimer' }}
+    </button>
+  </div>
+</div> 
